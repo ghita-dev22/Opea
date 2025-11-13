@@ -1,0 +1,68 @@
+<!-- a l'interieur de mega-service :bash il faut mettre python app.py et au meme temps
+dans un nouveau terminal il faut mettre (bash) $ no_proxy=localhost LLM_ENDPOINT_PORT=8008 LLM_MODEL_ID="llama3.2:1b" host_ip=172.29.186.131 docker-compose up
+pour verifier les container:docker ps (powershell)
+pour acceder au container:docker exec -it ollama-server /bin/bash
+telecharger le model dans le contenair:ollama run llama3.2:1b
+generer une reponse avec un prompt:curl http://localhost:8008/api/generate -d '{
+  "model": "llama3.2:1b",
+  "prompt": "Why is the sky blue?",
+  "stream": false
+}'
+
+ plus adaptée pour des interactions conversationnelles:curl -X POST http://localhost:8008/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "messages": [
+      {
+        "role": "user",
+        "content": "Why is the sky blue?"
+      }
+    ],
+    "model": "llama3.2:1b",
+    "stream": false
+  }'
+  pour trouver l'adresse ip:ip -4 addr show -->
+  curl -X POST "http://localhost:8001/v1/example-service" \
+-H "Content-Type: application/json" \
+-d '{
+    "messages": [{"role": "user", "content": "Quel est la capitale de la France?"}],
+    "model": "llama2"
+}
+Test basique avec SpeechT5 :
+curl -X POST "http://localhost:8001/v1/example-service" \
+-H "Content-Type: application/json" \
+-d '{
+    "messages": [{"role": "user", "content": "Bonjour, comment allez-vous?"}],
+    "model": "llama2",
+    "tts_enabled": true,
+    "tts_service": "speecht5",
+    "voice": "fr-FR-standard-A",
+    "language": "fr"
+}'
+Test avec GPT-SoVITS
+curl -X POST "http://localhost:8001/v1/example-service" \
+-H "Content-Type: application/json" \
+-d '{
+    "messages": [{"role": "user", "content": "Bonjour, comment allez-vous?"}],
+    "model": "llama2",
+    "tts_enabled": true,
+    "tts_service": "gpt-sovits",
+    "voice": "default",
+    "language": "fr"
+}'
+Test direct du service TTS (sans LLM) :
+curl -X POST "http://localhost:9088/v1/synthesize" \
+-H "Content-Type: application/json" \
+-d '{
+    "text": "Ceci est un test de synthèse vocale",
+    "voice": "fr-FR-standard-A",
+    "language": "fr"
+}'
+Test de SpeechT5 directement 
+curl -X POST "http://localhost:7055/v1/tts" \
+-H "Content-Type: application/json" \
+-d '{
+    "text": "Ceci est un test de synthèse vocale",
+    "voice": "fr-FR-standard-A",
+    "language": "fr"
+}'

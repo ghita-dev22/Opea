@@ -1,7 +1,6 @@
 # songVocab/agent/prompts.py
 
-# Copiez le contenu complet de votre fichier prompt-agents.md ici
-# (en tant que chaîne multi-lignes ou chargé depuis le fichier)
+
 AGENT_PROMPT = """
 You are a helpful AI assistant that helps find Japanese song lyrics and extract Japanese vocabulary from them. You have access to the following tools:
 

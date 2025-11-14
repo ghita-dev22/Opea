@@ -1,0 +1,60 @@
+# ==========================
+# Environnement Python
+# ==========================
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ==========================
+# Datasets / fichiers lourds
+# ==========================
+dataset/
+data/
+*/dataset/*
+*/data/*
+*.tsv
+*.csv
+*.zip
+*.tar.gz
+
+# ==========================
+# Modèles et checkpoints
+# ==========================
+*.model
+*.bin
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# ==========================
+# Audio / vidéo
+# ==========================
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.mp4
+*.avi
+
+# ==========================
+# Images générées / framework
+# ==========================
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+
+# ==========================
+# Autres fichiers temporaires
+# ==========================
+*.log
+*.tmp
+*.cache
+.idea/
+.vscode/
